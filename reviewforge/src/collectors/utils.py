@@ -24,7 +24,8 @@ def clean_text(s: str) -> str:
     return _WS.sub(" ", s).strip()
 
 
-def is_meaningful(s: str, min_chars: int = 25, min_words: int = 5) -> bool:
+def is_meaningful(s: str, min_chars: int = 40, min_words: int = 7) -> bool:
+    """Require at least 40 chars and 7 words to filter out very short, low-info comments."""
     return len(s) >= min_chars and len(s.split()) >= min_words
 
 

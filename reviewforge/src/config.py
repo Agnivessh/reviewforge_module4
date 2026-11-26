@@ -53,7 +53,7 @@ class AppSettings:
     # Module 4 – filtering
     spam_threshold: float = 0.6          # drop reviews with spam probability >= this
     duplicate_threshold: float = 0.90    # cosine similarity above which two reviews are duplicates
-    relevance_threshold: float = 0.30    # drop reviews with relevance below this
+    relevance_threshold: float = 0.45    # drop reviews with relevance below this (raised from 0.30)
     keep_non_english: bool = False
 
     @classmethod

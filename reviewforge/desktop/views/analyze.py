@@ -124,14 +124,17 @@ class AnalyzeView(ctk.CTkFrame):
 
     def _funnel(self, parent, proc):
         wrap = ctk.CTkFrame(parent, fg_color="transparent")
+        # Hide "Too short" and "Non-English" from the display (filtering still happens internally)
+        _HIDDEN = {"too_short", "non_english"}
         cells = [("Collected", proc["input"], T.TEXT)] + \
-                [(REASON_LABEL[k], -v, T.RED if v else T.MUTED) for k, v in proc["dropped"].items()] + \
+                [(REASON_LABEL[k], v, T.RED if v else T.MUTED)
+                 for k, v in proc["dropped"].items() if k not in _HIDDEN] + \
                 [("Kept", proc["kept"], T.GREEN)]
         for i, (label, n, color) in enumerate(cells):
             wrap.grid_columnconfigure(i, weight=1, uniform="fn")
             c = ctk.CTkFrame(wrap, fg_color=T.BG, corner_radius=10)
             c.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 4, 0 if i == len(cells) - 1 else 4))
-            ctk.CTkLabel(c, text=f"{n:+d}" if n < 0 else str(n), font=T.font(20, "bold"), text_color=color).pack(pady=(8, 0))
+            ctk.CTkLabel(c, text=str(n), font=T.font(20, "bold"), text_color=color).pack(pady=(8, 0))
             ctk.CTkLabel(c, text=label, font=T.font(11), text_color=T.MUTED).pack(pady=(0, 8))
         if proc.get("embedder"):
             note = f"Embeddings: {proc['embedder'].split('/')[-1]}" + (f" — {proc['embedder_note']}" if proc.get("embedder_note") else "")

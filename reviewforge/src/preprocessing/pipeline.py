@@ -90,7 +90,12 @@ def process_reviews(reviews, query, settings, category="", progress=None, embedd
 
         # 4) relevance -------------------------------------------------------------------------
         say("Scoring relevance…")
-        anchors = [f"{query} review", f"{query} {category} battery camera display performance price quality".replace("  ", " ")]
+        anchors = [
+            f"{query} review",
+            f"{query} {category} battery camera display performance price quality build design".replace("  ", " "),
+            f"my experience with {query} pros cons",
+            f"{query} worth buying problems issues",
+        ]
         rel = relevance_scores([reviews[i].clean_text for i in cand], E, embedder.encode(anchors), query)
         for i, s in zip(cand, rel):
             reviews[i].relevance = s
