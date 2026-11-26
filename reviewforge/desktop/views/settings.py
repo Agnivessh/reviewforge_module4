@@ -5,10 +5,8 @@ from src.config import ENV_KEYS, SOURCES, AppSettings, get_key, save_env, save_s
 
 KEY_LABELS = {
     "YOUTUBE_API_KEY": "YouTube Data API key",
-    "REDDIT_CLIENT_ID": "Reddit client ID",
-    "REDDIT_CLIENT_SECRET": "Reddit client secret",
-    "REDDIT_USER_AGENT": "Reddit user agent",
-    "LLM_API_KEY": "LLM API key",
+    "TAVILY_API_KEY":  "Tavily API key (Reddit search)",
+    "LLM_API_KEY":     "LLM API key",
 }
 
 
@@ -26,8 +24,7 @@ class SettingsView(ctk.CTkScrollableFrame):
         for k in ENV_KEYS:
             e = card.add_row(KEY_LABELS[k], lambda p: ctk.CTkEntry(p, height=36, fg_color=T.BG, border_color=T.CARD_BORDER, show="•"))
             e.insert(0, get_key(k))
-            if k == "REDDIT_USER_AGENT":
-                e.configure(show="")
+            # all keys are masked by default; none need plain-text override
             self.key_entries[k] = e
         self.show_var = ctk.BooleanVar(value=False)
         card.add_row("", lambda p: ctk.CTkSwitch(p, text="Show keys", variable=self.show_var, progress_color=T.PRIMARY,
@@ -97,9 +94,8 @@ class SettingsView(ctk.CTkScrollableFrame):
         return holder["slider"]
 
     def _toggle_show(self):
-        for k, e in self.key_entries.items():
-            if k != "REDDIT_USER_AGENT":
-                e.configure(show="" if self.show_var.get() else "•")
+        for e in self.key_entries.values():
+            e.configure(show="" if self.show_var.get() else "•")
 
     def save(self):
         save_env({k: e.get().strip() for k, e in self.key_entries.items()})

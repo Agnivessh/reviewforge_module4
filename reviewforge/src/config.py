@@ -3,7 +3,7 @@ import os
 from dataclasses import dataclass, field, asdict
 from .paths import ENV_FILE
 
-ENV_KEYS = ["YOUTUBE_API_KEY", "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_USER_AGENT", "LLM_API_KEY"]
+ENV_KEYS = ["YOUTUBE_API_KEY", "TAVILY_API_KEY", "LLM_API_KEY"]
 SOURCES = ["youtube", "reddit", "flipkart", "amazon"]
 
 
@@ -82,6 +82,6 @@ def missing_keys(s: AppSettings) -> list[str]:
     if s.sources.get("youtube"):
         need.append("YOUTUBE_API_KEY")
     if s.sources.get("reddit"):
-        need += ["REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET"]
+        need.append("TAVILY_API_KEY")
     need.append("LLM_API_KEY")
     return [k for k in need if not get_key(k)]
