@@ -1,0 +1,3 @@
+# Optional but recommended from Module 4 onward (downloads PyTorch, ~2 GB on first install).
+# Without it, Module 4 falls back to a lightweight lexical embedder so the app still runs.
+sentence-transformers>=2.7.0
